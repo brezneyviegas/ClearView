@@ -17,4 +17,7 @@ ENV CLEARVIEW_HOST=0.0.0.0 \
 VOLUME /data
 EXPOSE 8000
 
+RUN adduser --disabled-password --gecos "" appuser && chown -R appuser /data || true
+USER appuser
+
 CMD ["python", "-m", "app"]
