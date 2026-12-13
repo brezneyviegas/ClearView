@@ -14,6 +14,12 @@ ENV CLEARVIEW_HOST=0.0.0.0 \
     CLEARVIEW_DB_PATH=/data/clearview.db \
     CLEARVIEW_POLICY_PATH=/app/policy.yaml
 
+RUN addgroup --system --gid 1001 clearview \
+ && adduser --system --uid 1001 --gid 1001 --no-create-home clearview \
+ && mkdir -p /data && chown clearview:clearview /data
+
+USER clearview
+
 VOLUME /data
 EXPOSE 8000
 
