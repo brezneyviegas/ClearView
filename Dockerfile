@@ -5,7 +5,8 @@ WORKDIR /app
 # Install deps first for layer caching.
 COPY pyproject.toml README.md LICENSE ./
 COPY app ./app
-RUN pip install --no-cache-dir .
+RUN pip install --no-cache-dir . && \
+    useradd -r -u 1000 -g root -s /sbin/nologin app
 
 COPY policy.yaml .env.example ./
 
@@ -17,4 +18,5 @@ ENV CLEARVIEW_HOST=0.0.0.0 \
 VOLUME /data
 EXPOSE 8000
 
+USER app
 CMD ["python", "-m", "app"]
