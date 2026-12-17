@@ -9,6 +9,9 @@ RUN pip install --no-cache-dir .
 
 COPY policy.yaml .env.example ./
 
+RUN adduser --system --no-create-home --uid 1001 app \
+    && mkdir -p /data && chown app /data
+
 ENV CLEARVIEW_HOST=0.0.0.0 \
     CLEARVIEW_PORT=8000 \
     CLEARVIEW_DB_PATH=/data/clearview.db \
@@ -16,5 +19,7 @@ ENV CLEARVIEW_HOST=0.0.0.0 \
 
 VOLUME /data
 EXPOSE 8000
+
+USER app
 
 CMD ["python", "-m", "app"]
