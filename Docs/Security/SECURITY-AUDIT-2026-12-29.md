@@ -11,7 +11,7 @@ Method: diff since last audit, plus the standard sweep (auth coverage, injection
 | Medium   | 0   | 2 (M4, M5)   |
 | Low      | 0   | 3 (L3, L4, L5) |
 
-`main` is still at `e8ad2e3` (unchanged since the 2026-06-10 audit). No audit remediation branch has ever been merged, so H1, H2, M1, M2, M3, M6, L1 and L2 remain present on `main`. This PR is based on `security/audit-2026-12-28` (fixes unchanged) and adds today's report only. Open audit PRs #116–#119 are all unmerged; ****please merge one (the newest contains everything) and close the rest.**
+`main` is still at `e8ad2e3` (unchanged since the 2026-06-10 audit). No audit remediation branch has ever been merged, so H1, H2, M1, M2, M3, M6, L1 and L2 remain present on `main`. This PR is based on `security/audit-2026-12-28` (fixes unchanged) and adds today's report only. Open audit PRs #116–#119 are all unmerged; **please merge one (the newest contains everything) and close the rest.**
 
 ## High
 None new. H1 and H2 are fixed on this branch (open on `main` until merged).
